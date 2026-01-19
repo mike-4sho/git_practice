@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import PickupScheduler from './components/PickupScheduler';
+import MapChatbot from './components/MapChatbot';
+
+// Replace with your Google Maps API key
+const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
@@ -77,6 +82,56 @@ function App() {
           </button>
         </div>
 
+        {/* Map Chatbot Card */}
+        <div className="bg-white rounded-2xl shadow-lg shadow-slate-200/50 p-8 max-w-md mx-auto mt-8">
+          <div className="flex items-center gap-4 mb-6 pb-6 border-b border-slate-100">
+            <div className="w-16 h-16 bg-emerald-100 rounded-xl flex items-center justify-center">
+              <svg className="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <h2 className="font-semibold text-slate-900">Map Assistant</h2>
+              <p className="text-sm text-slate-500">Ask about places & get directions</p>
+            </div>
+          </div>
+
+          <div className="space-y-3 mb-6 text-sm text-slate-600">
+            <p className="flex items-center gap-2">
+              <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              Find restaurants, gas stations, and more
+            </p>
+            <p className="flex items-center gap-2">
+              <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              Get driving directions and distances
+            </p>
+            <p className="flex items-center gap-2">
+              <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              Interactive chat-based interface
+            </p>
+          </div>
+
+          <button
+            onClick={() => setIsChatbotOpen(true)}
+            className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-colors shadow-lg shadow-emerald-600/20"
+          >
+            Open Map Chat
+          </button>
+
+          {!GOOGLE_MAPS_API_KEY && (
+            <p className="text-xs text-amber-600 mt-3 text-center">
+              Add VITE_GOOGLE_MAPS_API_KEY to .env for full functionality
+            </p>
+          )}
+        </div>
+
         {/* Features */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="text-center">
@@ -116,10 +171,15 @@ function App() {
         </div>
       </footer>
 
-      {/* Modal */}
+      {/* Modals */}
       <PickupScheduler
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
+      />
+      <MapChatbot
+        apiKey={GOOGLE_MAPS_API_KEY}
+        isOpen={isChatbotOpen}
+        onClose={() => setIsChatbotOpen(false)}
       />
     </div>
   );
